@@ -1,49 +1,46 @@
-with open('day4/input.txt', 'r') as f:
-    codes = []
-    for line in f:
-        codes.append(list(line[:-1]))
+class Solution:
+    def __init__(self):
+        with open("day4/input.txt", "r") as f:
+            self.codes = [line[:-1] for line in f]
 
-    # PART 1
-
-    def match(code, pattern, m):
+    def _match(self, code: str, pattern: str, m: int) -> tuple[bool, str | None]:
         # check that two strings are the same
         # ? marks a wild-card
         for i in range(m):
-            if code[i] == '?':
+            if code[i] == "?":
                 continue
-            if pattern[i] == '?':
-                pattern[i] = code[i] # mutate the wild-card in the pattern
+            if pattern[i] == "?":
+                pattern = pattern[:i] + code[i] + pattern[i + 1 :]
                 continue
             if code[i] != pattern[i]:
                 return False, None
 
         return True, pattern
 
-    def check(code, pattern, m, n):
+    def _check(self, code: str, pattern: str, m: int, n: int) -> bool:
         for i in range(0, n, m):
             length = n - i if (i + m > n) else m
-            success, new_pattern = match(code[i:i+length], pattern[:length], length)
+            success, new_pattern = self._match(
+                code[i : i + length], pattern[:length], length
+            )
             if not success:
                 return False
             pattern = new_pattern
 
         return True
 
-    def find_min_pattern(code):
+    def find_min_pattern(self, code: str) -> int:
         # we can stop the search as soon as we get a match
         # first match is minimum length pattern
         n = len(code)
-        for m in range(1, n+1):
+        for m in range(1, n + 1):
             pattern = code[:m]
-            if check(code, pattern, m, n):
+            if self._check(code, pattern, m, n):
                 return m
 
-    total = sum([find_min_pattern(c) for c in codes])
-    print(total)
 
-    # PART 2
-    long_code = [ele for sub_code in codes for ele in sub_code]
-    print(find_min_pattern(long_code))
-
-
-
+if __name__ == "__main__":
+    sol = Solution()
+    print(sum(sol.find_min_pattern(c) for c in sol.codes))
+    long_code = "".join(ele for sub_code in sol.codes for ele in sub_code)
+    print(sol.find_min_pattern(long_code))
