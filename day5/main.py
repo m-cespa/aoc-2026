@@ -4,7 +4,7 @@ from collections import deque
 class Solution:
     def __init__(self):
         with open("day5/input.txt", "r") as f:
-            self.codes = f.read().split(" ")
+            self.codes = f.read().strip().split(" ")
 
     @staticmethod
     def parse(s):

@@ -6,7 +6,7 @@ class Solution:
     def __init__(self):
         self.pattern = "roygbv"
         with open("day2/input.txt", "r") as f:
-            self.code = f.read()[:-1]
+            self.code = f.read().strip()
 
         self._construct_dict()
 

@@ -1,7 +1,7 @@
 class Solution:
     def __init__(self):
         with open("day4/input.txt", "r") as f:
-            self.codes = [line[:-1] for line in f]
+            self.codes = [line.strip() for line in f]
 
     def _match(self, code: str, pattern: str, m: int) -> tuple[bool, str | None]:
         # check that two strings are the same

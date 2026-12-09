@@ -38,8 +38,7 @@ class Solution:
         self.lights_dict = {}
         with open("day6/input.txt", "r") as f:
             for line in f:
-                line = line[:-1]
-                root, lst = line.split("-")
+                root, lst = line.strip().split("-")
                 root = int(root)
                 lst = set(map(int, lst.split(",")))
 

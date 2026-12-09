@@ -1,7 +1,7 @@
 class Solution:
     def __init__(self):
         with open("day3/input.txt", "r") as f:
-            self.arr = [list(line[:-1]) for line in f]
+            self.arr = [list(line.strip()) for line in f]
 
         self.m = len(self.arr)
         self.n = len(self.arr[0])
